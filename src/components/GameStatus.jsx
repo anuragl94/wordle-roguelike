@@ -9,7 +9,7 @@ const GameStatus = memo(function GameStatus({
     <div className="text-center space-y-4">
       <button
         onClick={onReset}
-        className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+        className="cursor-pointer px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
       >
         Reset
       </button>

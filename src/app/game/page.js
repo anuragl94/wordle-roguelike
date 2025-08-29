@@ -5,6 +5,7 @@ import Keyboard from "@/components/Keyboard";
 import WordMatrix from "@/components/WordMatrix";
 import CurrentGuess from "@/components/CurrentGuess";
 import GameStatus from "@/components/GameStatus";
+import Toast from "@/components/Toast";
 import { useGameState } from "@/hooks/useGameState";
 import { useKeyboardInput } from "@/hooks/useKeyboardInput";
 
@@ -15,10 +16,14 @@ export default function Game() {
     currentGuess,
     score,
     streak,
+    flashType,
+    toasts,
     submitGuess,
     addLetter,
     removeLetter,
     resetGame,
+    showToast,
+    removeToast,
     config,
   } = useGameState();
 
@@ -43,21 +48,38 @@ export default function Game() {
             streak={streak}
             onReset={resetGame}
           />
-          
+
+
+          {/* Toast notifications */}
+          <div
+            className="z-50 relative w-full flex flex-col items-center gap-2"
+          >
+            {toasts.map(t => (
+              <Toast
+                key={t.id}
+                id={t.id}
+                message={t.message}
+                type={t.type}
+                onComplete={() => removeToast(t.id)}
+              />
+            ))}
+          </div>
+
           <CurrentGuess
             currentGuess={currentGuess}
             wordLength={config.WORD_LENGTH}
+            flashType={flashType}
           />
-          
-          <WordMatrix 
-            target={target} 
-            guesses={guesses} 
+
+          <WordMatrix
+            target={target}
+            guesses={guesses}
           />
-          
-          <Keyboard 
-            target={target} 
-            guesses={guesses} 
-            onKey={handleKeyPress} 
+
+          <Keyboard
+            target={target}
+            guesses={guesses}
+            onKey={handleKeyPress}
           />
         </main>
       </div>

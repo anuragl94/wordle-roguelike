@@ -12,6 +12,26 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@theme {
+  --animate-fade-up: fade-up 0.3s ease-out 1 forwards;
+
+  @keyframes fade-up {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+      translate: 0%;
+    }
+    50% {
+      translate: 0% -15px;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.9);
+      translate: 0% -20px;
+    }
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
